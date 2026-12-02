@@ -13,7 +13,7 @@ const TRINITY_THEME: Theme = {
 
 export function Home() {
   useTheme(TRINITY_THEME);
-  useEffect(() => { document.title = 'Trinity Educational (Prototype) — school, coaching and course websites by Trinity Tech'; }, []);
+  useEffect(() => { document.title = 'Educational (Prototype) — school, coaching and course websites by Trinity Tech'; }, []);
 
   return (
     <div>
@@ -144,7 +144,7 @@ export function Home() {
 
       <footer className="border-t border-white/10">
         <div className="wrap py-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-white/50">
-          <p><b className="text-white">Trinity Educational (Prototype)</b> is a prototype by Trinity Tech. Photos from Unsplash.</p>
+          <p><b className="text-white">Educational (Prototype)</b> is a prototype by Trinity Tech. Photos from Unsplash.</p>
           <TrinityCredit />
         </div>
       </footer>

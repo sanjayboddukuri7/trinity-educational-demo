@@ -270,7 +270,7 @@ function Contact({ inst }: { inst: Institute }) {
 export function InstitutePage({ inst }: { inst: Institute }) {
   const [demoCourse, setDemoCourse] = useState(inst.programs[0]?.title ?? '');
   const [slot, setSlot] = useState('');
-  useEffect(() => { document.title = `${inst.name} · Trinity Educational (Prototype)`; }, [inst]);
+  useEffect(() => { document.title = `${inst.name} · Educational (Prototype)`; }, [inst]);
   const pickDemo = (title: string) => { setDemoCourse(title); setTimeout(() => scrollToId('demo'), 30); };
   const pickSlot = (k: string) => { setSlot(k); setTimeout(() => scrollToId('trial'), 30); };
 

@@ -326,7 +326,7 @@ function Finish({ c, passed, setPassed, allDone }: { c: Course; passed: boolean;
                 <span>{totalLessons(c)} lessons · {totalMins(c)} minutes</span>
                 <span>{new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
               </div>
-              <div className="mt-6 text-[11px] text-[#8A88A8]">Sample certificate from Trinity Educational (Prototype). Not a real qualification.</div>
+              <div className="mt-6 text-[11px] text-[#8A88A8]">Sample certificate from Educational (Prototype). Not a real qualification.</div>
             </div>
             <div className="mt-4 flex flex-wrap gap-3">
               <button onClick={print} className="btn-accent h-12"><Printer className="w-4 h-4" /> Print / save as PDF</button>

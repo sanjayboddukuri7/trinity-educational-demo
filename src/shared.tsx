@@ -6,7 +6,7 @@ import type { Institute, Theme } from './institutes';
 export const TRINITY_URL = 'https://trinity-tech.vercel.app';
 export const START_PROJECT_URL = `${TRINITY_URL}/project?category=${encodeURIComponent('Educational Website')}`;
 export const trinityWhatsapp = (about: string) =>
-  `https://wa.me/917075452718?text=${encodeURIComponent(`Hi Trinity Tech, I saw ${about} in Trinity Educational (Prototype) and would like a website for my school or institute.`)}`;
+  `https://wa.me/917075452718?text=${encodeURIComponent(`Hi Trinity Tech, I saw ${about} in Educational (Prototype) and would like a website for my school or institute.`)}`;
 
 /* ---------- routing: "#/online/learn/excel-basics" -> ["online", "learn", "excel-basics"] ---------- */
 

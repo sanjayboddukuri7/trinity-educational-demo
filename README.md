@@ -1,4 +1,4 @@
-# Trinity Educational (Prototype)
+# Educational (Prototype)
 
 A prototype by [Trinity Tech](https://trinity-tech.vercel.app) that explains **what an educational website is** and shows **4 sample websites**: a school, a coaching centre, an online course platform and a music & dance academy.
 
