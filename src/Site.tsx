@@ -1,6 +1,6 @@
+import { InstituteHero } from './Heroes';
 import { useEffect, useState, type ReactNode } from 'react';
-import { motion } from 'motion/react';
-import { ArrowRight, Check, ChevronDown, Clock, Mail, MapPin, Menu, Phone, Quote, X } from 'lucide-react';
+import { Check, ChevronDown, Clock, Mail, MapPin, Menu, Phone, Quote, X } from 'lucide-react';
 import { INSTITUTES, creditUrl, photoUrl, type Institute } from './institutes';
 import { Admissions, CourseFinder, DemoBooking, NoticeBoard, Results, SectionHead, Timetable, TrialBooking, WeeklyTimetable } from './Extras';
 import { Catalog } from './Online';
@@ -92,24 +92,6 @@ export function Shell({ inst, children }: { inst: Institute; children: ReactNode
 }
 
 /* ================================================================ common sections */
-
-function Hero({ inst }: { inst: Institute }) {
-  return (
-    <section className="relative min-h-[540px] sm:min-h-[600px] flex items-end overflow-hidden">
-      <img src={photoUrl(inst.hero.photo.id, 1800)} alt="" className="absolute inset-0 w-full h-full object-cover" fetchPriority="high" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/15" />
-      <div className="wrap relative pb-14 sm:pb-20 pt-24 text-white">
-        <span className="inline-flex rounded-full bg-white/15 backdrop-blur px-3 py-1 text-sm">{inst.tagline}</span>
-        <motion.h1 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mt-5 font-display text-[44px] sm:text-[72px] leading-[1.02] font-bold max-w-3xl">{inst.hero.title}</motion.h1>
-        <p className="mt-5 text-lg text-white/85 max-w-xl">{inst.hero.text}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <button onClick={() => scrollToId(CTA[inst.extra])} className="btn-accent h-12 px-6">{inst.hero.cta} <ArrowRight className="w-4 h-4" /></button>
-          {inst.extra === 'school' && <button onClick={() => scrollToId('notices')} className="btn h-12 px-6 bg-white/15 text-white hover:bg-white/25 backdrop-blur">Notice board</button>}
-        </div>
-      </div>
-    </section>
-  );
-}
 
 function Stats({ inst }: { inst: Institute }) {
   return (
@@ -277,7 +259,7 @@ export function InstitutePage({ inst }: { inst: Institute }) {
   return (
     <Shell inst={inst}>
       <main>
-        <Hero inst={inst} />
+        <InstituteHero inst={inst} onCta={() => scrollToId(CTA[inst.extra])} />
         <Stats inst={inst} />
         {inst.extra === 'school' && (<><NoticeBoard /><About inst={inst} /><Programs inst={inst} /><Gallery inst={inst} /><Admissions /><Faculty inst={inst} /></>)}
         {inst.extra === 'coaching' && (<><Results /><CourseFinder inst={inst} onPick={pickDemo} /><Programs inst={inst} onPick={pickDemo} /><Timetable /><About inst={inst} /><Faculty inst={inst} /><Gallery inst={inst} /><DemoBooking inst={inst} course={demoCourse} setCourse={setDemoCourse} /></>)}
