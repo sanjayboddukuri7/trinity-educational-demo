@@ -1,6 +1,7 @@
 import { InstituteHero } from './Heroes';
+import { FaqCards, PeopleList, QuoteWall } from './trinity/deep';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Check, ChevronDown, Clock, Mail, MapPin, Menu, Phone, Quote, X } from 'lucide-react';
+import { Check, Clock, Mail, MapPin, Menu, Phone, X } from 'lucide-react';
 import { INSTITUTES, creditUrl, photoUrl, type Institute } from './institutes';
 import { Admissions, CourseFinder, DemoBooking, NoticeBoard, Results, SectionHead, Timetable, TrialBooking, WeeklyTimetable } from './Extras';
 import { Catalog } from './Online';
@@ -127,8 +128,10 @@ function Programs({ inst, onPick }: { inst: Institute; onPick?: (title: string) 
         <div className={`mt-10 grid sm:grid-cols-2 ${inst.programs.length % 4 === 0 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} gap-4`}>
           {inst.programs.map((p, i) => (
             <Reveal key={p.id} delay={(i % 3) * 0.05} className="h-full">
-              <div className="h-full rounded-3xl border border-line bg-card p-6 flex flex-col">
-                <div className="text-xs font-semibold text-accent uppercase tracking-wider">{p.for}</div>
+              <div className="group relative h-full rounded-3xl border border-line bg-card p-6 flex flex-col overflow-hidden hover:-translate-y-1.5 transition-transform duration-500">
+                <span className="absolute inset-x-0 top-0 h-1 bg-accent origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500" aria-hidden />
+                <span className="absolute -right-3 -top-6 font-display text-[110px] leading-none text-accent opacity-[0.07] group-hover:opacity-[0.14] transition-opacity" aria-hidden>{String(i + 1).padStart(2, '0')}</span>
+                <div className="relative text-xs font-semibold text-accent uppercase tracking-wider">{p.for}</div>
                 <h3 className="mt-2 font-display text-2xl font-bold">{p.title}</h3>
                 <p className="mt-2 text-[15px] text-muted">{p.desc}</p>
                 <ul className="mt-4 space-y-1.5 text-sm flex-1">{p.points.map(x => <li key={x} className="flex gap-2"><Check className="w-4 h-4 mt-0.5 text-accent shrink-0" />{x}</li>)}</ul>
@@ -147,19 +150,10 @@ function Programs({ inst, onPick }: { inst: Institute; onPick?: (title: string) 
 
 function Faculty({ inst }: { inst: Institute }) {
   return (
-    <section id="faculty" className="py-20 sm:py-24 bg-soft scroll-mt-16">
-      <div className="wrap">
+    <section id="faculty" className="py-20 sm:py-28 scroll-mt-16">
+      <div className="wrap grid lg:grid-cols-[0.7fr_1.3fr] gap-12">
         <SectionHead eyebrow={inst.extra === 'online' ? 'Instructors' : inst.extra === 'academy' ? 'Teachers' : 'Faculty'} title="Learn from the best" />
-        <div className={`mt-10 grid grid-cols-2 ${inst.faculty.length === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} gap-4`}>
-          {inst.faculty.map(f => (
-            <div key={f.name} className="rounded-3xl bg-card border border-line p-6 text-center">
-              <div className="mx-auto w-20 h-20 rounded-full grid place-items-center font-display text-2xl font-bold text-on-accent" style={{ background: 'linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 45%, #000))' }} role="img" aria-label={`${f.name} (illustrated avatar)`}>{f.initials}</div>
-              <div className="mt-4 font-semibold">{f.name}</div>
-              <div className="text-sm text-accent font-medium">{f.role}</div>
-              <div className="text-sm text-muted mt-1">{f.note}</div>
-            </div>
-          ))}
-        </div>
+        <PeopleList people={inst.faculty} />
       </div>
     </section>
   );
@@ -186,40 +180,21 @@ function Gallery({ inst }: { inst: Institute }) {
 
 function Testimonials({ inst }: { inst: Institute }) {
   return (
-    <section className="py-20 sm:py-24">
+    <section className="py-20 sm:py-28">
       <div className="wrap">
         <SectionHead eyebrow="Testimonials" title={inst.extra === 'school' ? 'What parents say' : 'What students say'} />
-        <div className="mt-10 grid md:grid-cols-3 gap-5">
-          {inst.testimonials.map(t => (
-            <figure key={t.name} className="rounded-3xl border border-line bg-card p-7 flex flex-col">
-              <Quote className="w-7 h-7 text-accent" />
-              <blockquote className="mt-4 text-lg flex-1">“{t.text}”</blockquote>
-              <figcaption className="mt-5 text-sm"><b>{t.name}</b><div className="text-muted">{t.role}</div></figcaption>
-            </figure>
-          ))}
-        </div>
+        <div className="mt-10"><QuoteWall items={inst.testimonials} /></div>
       </div>
     </section>
   );
 }
 
 function Faq({ inst }: { inst: Institute }) {
-  const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" className="py-20 sm:py-24 bg-soft scroll-mt-16">
+    <section id="faq" className="py-20 sm:py-28 scroll-mt-16">
       <div className="wrap grid lg:grid-cols-[0.8fr_1.2fr] gap-10">
         <SectionHead eyebrow="FAQ" title="Questions we get asked" />
-        <div className="space-y-3">
-          {inst.faqs.map((f, i) => {
-            const on = open === i;
-            return (
-              <div key={f.q} className="rounded-2xl border border-line bg-card">
-                <button onClick={() => setOpen(on ? null : i)} aria-expanded={on} className="w-full flex items-center justify-between gap-4 p-5 text-left font-semibold">{f.q}<ChevronDown className={`w-5 h-5 shrink-0 transition-transform ${on ? 'rotate-180' : ''}`} /></button>
-                {on && <p className="px-5 pb-5 -mt-1 text-muted">{f.a}</p>}
-              </div>
-            );
-          })}
-        </div>
+        <FaqCards items={inst.faqs} />
       </div>
     </section>
   );
